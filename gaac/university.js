@@ -117,7 +117,18 @@ window.addEventListener('resize',connectStructure);requestAnimationFrame(connect
 const video=$('#explainer'),info=window.GAAC_VIDEO,cover=$('#video-cover');
 const stamp=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
 async function play(start){try{if(typeof start==='number'){if(video.readyState===0)await new Promise((res,rej)=>{video.addEventListener('loadedmetadata',res,{once:true});video.addEventListener('error',rej,{once:true});video.load();});video.currentTime=start;}await video.play();cover.hidden=true;}catch{$('#media-message').textContent='Use the video controls, or open the transcript below.';}}
-function sync(){if(!info)return;const chapter=[...info.chapters].reverse().find(c=>video.currentTime>=c.start)||info.chapters[0];$$('[data-mini]').forEach(n=>n.classList.toggle('speaking',chapter.role==='overview'||n.dataset.mini===chapter.role||(chapter.role==='dos'&&n.dataset.mini==='affairs')));$('#animation-caption').textContent=chapter.title;$$('[data-video-start]').forEach(b=>b.setAttribute('aria-current',String(Number(b.dataset.videoStart)===chapter.start)));}
+function sync(){
+ if(!info)return;
+ const chapter=[...info.chapters].reverse().find(c=>video.currentTime>=c.start)||info.chapters[0];
+ const isOverview=chapter.role==='overview';
+ $$('[data-mini]').forEach(node=>node.classList.toggle('speaking',
+  isOverview||node.dataset.mini===chapter.role||(chapter.role==='dos'&&node.dataset.mini==='affairs')
+ ));
+ const caption=$('#animation-caption');
+ caption.textContent=isOverview?'':chapter.title;
+ caption.parentElement.hidden=isOverview;
+ $$('[data-video-start]').forEach(button=>button.setAttribute('aria-current',String(Number(button.dataset.videoStart)===chapter.start)));
+}
 cover.onclick=()=>play();video.addEventListener('play',()=>{cover.hidden=true;document.body.classList.add('video-playing');});video.addEventListener('pause',()=>document.body.classList.remove('video-playing'));video.addEventListener('ended',()=>document.body.classList.remove('video-playing'));video.addEventListener('timeupdate',sync);video.addEventListener('error',()=>{$('#media-message').textContent='The video could not load. The transcript and interactive guide are available below.';cover.hidden=true;});
 if(info){$('#video-duration').textContent=stamp(info.duration);$('#video-chapters').innerHTML=info.chapters.map(c=>`<button data-video-start="${c.start}"><span>${esc(c.title)}</span><time>${stamp(c.start)}</time></button>`).join('');$$('[data-video-start]').forEach(b=>b.onclick=()=>play(Number(b.dataset.videoStart)));sync();}
 })();
