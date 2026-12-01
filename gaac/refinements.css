@@ -208,21 +208,18 @@
 
 /* Meet & Confer process */
 .meet-confer{
- padding:clamp(44px,5vw,72px) 0;
+ padding:clamp(36px,4.5vw,60px) 0;
  background:#f5f1fa;
  border-top:1px solid #ded5ea;
 }
-.meet-confer-intro{max-width:810px}
-.meet-confer-intro h2{margin:0 0 18px}
-.meet-confer-intro>p{margin:0 0 12px}
-.meet-confer-intro .meet-confer-policy{font-size:14px;color:#534969}
-.meet-confer-policy a{font-weight:600}
+.meet-confer-intro h2{margin:0 0 12px}
+.meet-confer-intro p{margin:0}
 .meet-confer-steps{
  position:relative;
  display:grid;
- grid-template-columns:repeat(4,minmax(0,1fr));
+ grid-template-columns:repeat(3,minmax(0,1fr));
  gap:24px;
- margin:32px 0;
+ margin:26px 0;
  padding:0;
  list-style:none;
 }
@@ -231,7 +228,7 @@
  position:absolute;
  top:18px;
  left:18px;
- right:calc((100% - 72px)/4 + 6px);
+ right:calc((100% - 48px)/3 - 18px);
  border-top:2px solid #c5aedf;
 }
 .meet-confer-steps li{position:relative}
@@ -240,7 +237,7 @@
  place-items:center;
  width:38px;
  height:38px;
- margin-bottom:14px;
+ margin-bottom:12px;
  border:1.5px solid var(--ink);
  border-radius:50%;
  background:var(--gold);
@@ -248,41 +245,41 @@
  font-size:15px;
  font-weight:700;
 }
-.meet-confer-steps h3{margin:0 0 8px;font-size:20px}
-.meet-confer-steps p{margin:0;font-size:15px;line-height:1.55}
+.meet-confer-steps h3{margin:0 0 5px;font-size:20px}
+.meet-confer-steps p{max-width:34ch;margin:0;font-size:15px;line-height:1.55}
 .meet-confer-example{
- display:grid;
- grid-template-columns:minmax(0,1fr) minmax(0,2fr);
- gap:22px;
- padding:22px 26px;
+ display:flex;
+ flex-wrap:wrap;
+ align-items:baseline;
+ gap:4px 16px;
+ margin:0;
+ padding:14px 18px;
  border:1px solid #d8c7e9;
  border-left:4px solid #7852b4;
- border-radius:13px;
+ border-radius:10px;
  background:#fff;
+ font-size:15px;
 }
-.meet-confer-example .eyebrow{margin:0 0 6px}
-.meet-confer-example h3,.meet-confer-example p{margin:0}
-.meet-confer-example h3{font-size:21px}
-.meet-confer-example p{font-size:15px}
-.meet-confer-example a{display:inline-block;margin-top:7px;font-size:15px;font-weight:600}
+.meet-confer-example a{font-weight:700}
 .meet-confer-actions{
  display:flex;
  flex-wrap:wrap;
- gap:12px 22px;
+ gap:10px 20px;
  align-items:center;
- margin-top:20px;
+ margin-top:17px;
  font-size:15px;
  font-weight:600;
 }
 .meet-confer-actions .button{margin:0;white-space:normal;text-align:center}
-@media(max-width:760px){
+.meet-confer-policy{margin:13px 0 0;color:#534969;font-size:13px}
+@media(max-width:700px){
  .meet-confer-steps{grid-template-columns:1fr;gap:0}
  .meet-confer-steps::before{display:none}
  .meet-confer-steps li{
   display:grid;
   grid-template-columns:38px minmax(0,1fr);
   gap:12px;
-  padding-bottom:20px;
+  padding-bottom:16px;
  }
  .meet-confer-steps li:last-child{padding-bottom:0}
  .meet-confer-steps li:not(:last-child)::before{
@@ -295,7 +292,7 @@
  }
  .meet-confer-number{margin:0}
  .meet-confer-steps h3{margin-top:5px}
- .meet-confer-example{grid-template-columns:1fr;gap:10px;padding:18px}
+ .meet-confer-steps p{max-width:none}
 }
 
 /* Organization links in the guide footer */
