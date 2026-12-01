@@ -10,7 +10,7 @@ let category = 'all';
 let showAll = false;
 
 function renderCategories(){
- $('#categories').innerHTML=Object.entries(categories).map(([id,label])=>`<button data-category="${id}" class="${category===id?'active':''}" aria-pressed="${category===id}"><span>${label}</span><span class="count">${id==='all'?data.questions.length:data.questions.filter(q=>q.category===id).length}</span></button>`).join('')+'<p class="category-caption">Status reflects the November 18 meeting.<br><br>Open a question to see the evidence and the next step.</p>';
+ $('#categories').innerHTML=Object.entries(categories).map(([id,label])=>`<button data-category="${id}" class="${category===id?'active':''}" aria-pressed="${category===id}"><span>${label}</span><span class="count">${id==='all'?data.questions.length:data.questions.filter(q=>q.category===id).length}</span></button>`).join('');
  $$('[data-category]').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.category;showAll=false;renderCategories();renderQuestions();}));
 }
 
