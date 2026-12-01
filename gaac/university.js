@@ -20,6 +20,32 @@ const roles={
  dos:{title:'Dean of Students',name:'Dr. Jacob Diaz · Assistant Vice President',tag:'Care and support within Student Affairs',color:'peach',symbol:'heart',plain:'Helps students navigate difficult circumstances.',body:'This office helps students find resources, navigate concerns and get support through challenging situations. Its role includes student assistance, conduct and crisis coordination.',does:['Connecting students with practical support','Helping navigate concerns and difficult circumstances','Coordinating care and relevant student services'],example:'If personal circumstances or basic-needs difficulties are disrupting student life, the Dean of Students can help connect you with support. Academic degree requirements remain with academic offices.',connection:'A student-support dean, distinct from a college dean or the Graduate School dean.',source:urls.dos,extra:`<div class="team-preview"><strong>Center for Well-Being · Room 102</strong><p><a href="mailto:deanofstudents@umbc.edu">deanofstudents@umbc.edu</a><br>410-455-2770</p></div>`},
  life:{title:'Student life services',name:'Teams within Student Affairs',tag:'Help with daily student life',color:'mint',symbol:'building',plain:'Specialist teams provide the services.',body:'Student Affairs is a division, not a single service desk. Its teams have distinct responsibilities and locations.',does:['Residential Life: on-campus housing','Health and well-being services','Student engagement and support'],example:'Use the relevant service’s contact route for a specific request. The division’s leadership can coordinate issues that involve more than one service.',connection:'These are examples of service areas, not a complete list or a claim that all report directly to the Dean of Students.',source:'https://studentaffairs.umbc.edu/about-us/our-division/',extra:''}
 };
+roles.gsa = {
+ title: 'Graduate Student Association',
+ name: 'GSA · Graduate student government',
+ tag: 'Student representation',
+ color: 'lilac',
+ plain: 'Represents all graduate students at UMBC.',
+ body: 'GSA advocates for graduate students and supports graduate student organizations, events, and professional development. Its Executive Council and Graduate Senate lead this work.',
+ does: ['Represents graduate students in university governance', 'Supports graduate student programming, groups, and grants', 'Includes GAAC as a standing committee'],
+ example: 'If your concern affects graduate students broadly, bring it to GSA or your graduate senator.',
+ connection: 'GAAC sits within GSA and focuses on graduate assistant work and employment concerns.',
+ extra: '<p><a href="mailto:gsa@umbc.edu">Email GSA</a></p>',
+ source: 'https://gsa.umbc.edu/overview/'
+};
+roles.gaac = {
+ title: 'Graduate Assistant Advisory Committee',
+ name: 'GAAC · Standing committee of GSA',
+ tag: 'Graduate assistant representation',
+ color: 'lilac',
+ plain: 'Represents graduate assistants on work and employment issues.',
+ body: 'GAAC gathers input from graduate assistants and brings shared concerns about pay, appointments, benefits, and working conditions to university leaders through Meet & Confer.',
+ does: ['Listens to graduate assistants through surveys and town halls', 'Raises shared concerns with university leadership', 'Tracks responses and reports back to graduate assistants'],
+ example: 'If an issue is affecting several graduate assistants, share the pattern with GAAC so it can help raise it with the university.',
+ connection: 'GSA represents all graduate students. GAAC represents graduate assistants within GSA.',
+ extra: '<p><a href="mailto:gsagaac@umbc.edu">Email GAAC</a></p>',
+ source: 'https://gsa.umbc.edu/gaac/'
+};
 const people=window.UMBC_PEOPLE;
 const groups={deans:['brown','seigar','van-briesen'],life:['pete','artis','scally']};
 const portrait=(id,extra='')=>{const p=people[id];return `<span class="portrait portrait-${id} ${extra}"><img src="${esc(p.image)}" alt="" width="96" height="96" decoding="async"></span>`;};
@@ -37,7 +63,7 @@ $$('[data-office]').forEach(button=>{
   icon.outerHTML=`<span class="portrait-group" aria-hidden="true">${groups[id].map(key=>portrait(key)).join('')}</span>`;
   button.classList.add('has-people');
   copy.insertAdjacentHTML('beforeend',`<span class="node-person">${id==='deans'?'Meet the deans':'Meet some of the team'}</span>`);
- }else{
+ }else if(id==='departments'){
   copy.querySelector('strong').insertAdjacentHTML('afterend','<span class="node-person">Varies by department</span>');
  }
 });
@@ -87,7 +113,7 @@ const motionPreference=window.matchMedia?.('(prefers-reduced-motion: reduce)');
 function syncMotionPreference(){document.body.classList.toggle('motion-off',!!motionPreference?.matches);}
 syncMotionPreference();motionPreference?.addEventListener?.('change',syncMotionPreference);
 function connectIllustration(){
- const canvas=$('.animated-campus'),svg=$('.mini-lines');if(!canvas||!svg)return;
+ const canvas=$('.campus-roles'),svg=$('.mini-lines');if(!canvas||!svg)return;
  const base=canvas.getBoundingClientRect();if(!base.width)return;
  svg.setAttribute('viewBox',`0 0 ${base.width} ${base.height}`);
  const pos=id=>{const b=$(`[data-mini="${id}"]`).getBoundingClientRect();return {x:b.left-base.left+b.width/2,top:b.top-base.top,bottom:b.bottom-base.top};};
@@ -95,7 +121,7 @@ function connectIllustration(){
  const routes=[['president','provost'],['president','affairs'],['provost','deans'],['provost','graduate'],['affairs','dos']];
  svg.innerHTML=routes.map(([a,b])=>`<path d="${path(a,b)}"/>`).join('')+`<circle class="travel-dot" r="5"><animateMotion dur="5s" repeatCount="indefinite" path="${path('president','provost')}"/></circle>`;
 }
-if(window.ResizeObserver)new ResizeObserver(connectIllustration).observe($('.animated-campus'));
+if(window.ResizeObserver)new ResizeObserver(connectIllustration).observe($('.campus-roles'));
 window.addEventListener('resize',connectIllustration);requestAnimationFrame(connectIllustration);
 function connectStructure(){
  const map=$('.leadership-map'),base=map.getBoundingClientRect();if(!base.width)return;
@@ -121,8 +147,13 @@ function sync(){
  if(!info)return;
  const chapter=[...info.chapters].reverse().find(c=>video.currentTime>=c.start)||info.chapters[0];
  const isOverview=chapter.role==='overview';
+ const activeRoles={
+  dos:['dos','affairs'],
+  representation:['gsa','gaac']
+ };
+ const highlighted=activeRoles[chapter.role]||[chapter.role];
  $$('[data-mini]').forEach(node=>node.classList.toggle('speaking',
-  isOverview||node.dataset.mini===chapter.role||(chapter.role==='dos'&&node.dataset.mini==='affairs')
+  isOverview||highlighted.includes(node.dataset.mini)
  ));
  const caption=$('#animation-caption');
  caption.textContent=isOverview?'':chapter.title;

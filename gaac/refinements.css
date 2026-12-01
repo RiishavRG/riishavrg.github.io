@@ -117,3 +117,91 @@
 .scenario-ask{margin:20px 0;padding:16px 18px;border-left:3px solid #9172ca;background:#f5f2fc;border-radius:0 8px 8px 0}
 .try-example .text-button{line-height:1.5;text-align:left}
 @media(max-width:700px){.try-example{grid-template-columns:1fr;padding:22px;gap:24px}.try-example #dean-example{padding:20px}.try-example #dean-example h3{font-size:21px}.try-example .scenario-intro{max-width:none}}
+
+/* Student representation sits alongside the administrative reporting chart. */
+.animated-campus{
+ display:flex;
+ flex-direction:column;
+}
+.intro-duo:has(.video-more[open]) .animated-campus{align-self:start}
+.campus-roles{
+ position:relative;
+ flex:1 0 auto;
+ min-height:356px;
+}
+.campus-roles .mini-president{top:36px}
+.campus-roles .mini-provost,.campus-roles .mini-affairs{top:44%}
+.campus-roles .mini-leaf{top:auto;bottom:14px}
+.mini-representation{
+ padding:13px 18px 14px;
+ border-top:1px solid #c9bedf;
+ background:#faf7ff;
+}
+.representation-label{
+ display:block;
+ margin-bottom:8px;
+ font-size:13px;
+}
+.representation-flow{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+ align-items:stretch;
+ gap:12px;
+}
+.representation-link{
+ align-self:center;
+ font-size:12px;
+ font-weight:600;
+ color:#514069;
+}
+.representation-link::after{
+ content:'';
+ display:block;
+ width:100%;
+ border-top:1px solid currentColor;
+}
+.mini-rep-card{
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ padding:7px 8px;
+ border:1px solid #8f7bb2;
+ border-radius:9px;
+ line-height:1.3;
+ text-align:center;
+ background:#eee5ff;
+}
+.mini-rep-card b{font-size:14px}
+.mini-rep-card span{font-size:12px}
+.mini-rep-card.speaking{border-color:#7050b1}
+.video-playing .mini-rep-card.speaking{outline:2px solid #7050b1;outline-offset:2px}
+.animated-campus .animation-note{
+ position:static;
+ padding:6px 18px 10px;
+ background:#faf7ff;
+}
+.map-representation{
+ margin:12px 24px 0;
+ padding:20px;
+ border:1px solid #d6cce9;
+ border-radius:16px;
+ background:#f8f4ff;
+}
+.map-representation h3{margin:0 0 7px;font-size:20px}
+.map-representation p{margin:0 0 14px;font-size:14px;line-height:1.5}
+.map-representation .representation-node{
+ height:auto;
+ min-height:84px;
+ background:#ede4ff;
+}
+.map-representation .representation-node:last-child{background:#e3d6fa}
+.map-representation .representation-node strong{font-size:16px}
+@media(max-width:700px){
+ .intro-duo{grid-auto-rows:auto}
+ .campus-roles{min-height:336px}
+ .map-representation{margin-inline:12px;padding:16px}
+}
+@media(max-width:520px){
+ .map-representation .representation-flow{grid-template-columns:1fr;gap:8px}
+ .map-representation .representation-link{justify-self:center}
+}
